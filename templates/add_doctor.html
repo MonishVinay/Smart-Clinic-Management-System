@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Doctor - ClinicPlus</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <div style="font-size: 1.5em; font-weight: bold;">🏥 ClinicPlus Portal</div>
+        <div>
+            <a href="/">Home</a>
+            <a href="/appointments">Appointments</a>
+            <a href="/book">Book Now</a>
+        </div>
+    </nav>
+
+    <div class="container" style="max-width: 500px;">
+        <h1 style="color: #2c3e50; text-align: center;">Add New Doctor</h1>
+        <p style="text-align: center; color: #7f8c8d;">Register a new medical professional to the staff directory.</p>
+        <hr>
+        
+        <form method="POST" style="margin-top: 20px;">
+            <label><strong>Full Name:</strong></label>
+            <input type="text" name="name" placeholder="e.g. Dr. Rao" required>
+            
+            <label><strong>Specialization:</strong></label>
+            <input type="text" name="specialization" placeholder="e.g. Cardiology" required>
+            
+            <label><strong>Contact Number:</strong></label>
+            <input type="text" name="phone" placeholder="e.g. +91 9876543210" required>
+            
+            <label><strong>Staff Access Password:</strong></label>
+            <input type="password" name="password" placeholder="Create a secret password" required>
+            <small style="display: block; margin-bottom: 15px; color: #e67e22;">* This password will be used by the doctor to issue prescriptions.</small>
+            
+            <button type="submit" class="btn btn-blue" style="width: 100%;">Add Doctor to Staff</button>
+        </form>
+        
+        <div style="text-align: center; margin-top: 20px;">
+            <a href="/" style="color: #7f8c8d; text-decoration: none;">&larr; Back to Dashboard</a>
+        </div>
+    </div>
+</body>
+</html>

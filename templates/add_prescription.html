@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Prescription</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body style="font-family: sans-serif; margin: 50px;">
+    <h2>Add Prescription for Appointment #{{ appt_id }}</h2>
+    <form method="POST">
+        <label>Diagnosis:</label><br>
+        <input type="text" name="diagnosis" style="width:100%; padding:10px;" required><br><br>
+        
+        <label>Medications (e.g. Paracetamol 500mg):</label><br>
+        <textarea name="medications" style="width:100%; height:100px; padding:10px;" required></textarea><br><br>
+        
+        <label>Additional Notes:</label><br>
+        <textarea name="notes" style="width:100%; height:50px; padding:10px;"></textarea><br><br>
+        
+        <label><strong>Authorized Doctor Password:</strong></label><br>
+        <input type="password" name="doc_password" placeholder="Enter your secret password" style="width:100%; padding:10px; margin: 10px 0; border: 2px solid #27ae60;" required>
+        <button type="submit" style="background: #27ae60; color: white; padding: 10px 20px; border: none; cursor: pointer;">Save Prescription</button>
+    </form>
+</body>
+</html>

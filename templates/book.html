@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Appointment - ClinicPlus</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <div style="font-size: 1.5em; font-weight: bold;">🏥 ClinicPlus Portal</div>
+        <div>
+            <a href="/">Home</a>
+            <a href="/appointments">Appointments</a>
+            <a href="/book">Book Now</a>
+        </div>
+    </nav>
+
+    <div class="container" style="max-width: 550px;">
+        <h1 style="color: #2c3e50; text-align: center;">Book Appointment</h1>
+        <p style="text-align: center; color: #7f8c8d;">Please select your details and preferred time slot.</p>
+        <hr>
+<div style="background: #f4f7f6; padding: 15px; border-radius: 8px; margin-bottom: 25px; border: 1px solid #3498db;">
+    <h4 style="margin-top:0;">🔍 Filter by Specialty</h4>
+    <form method="GET" action="/book" style="display: flex; gap: 10px; align-items: center;">
+        <select name="specialty" style="margin:0; flex:1;">
+            <option value="All">Show All Doctors</option>
+            {% for s in specs %}
+                <option value="{{ s.Specialization }}" {% if current_spec == s.Specialization %}selected{% endif %}>
+                    {{ s.Specialization }}
+                </option>
+            {% endfor %}
+        </select>
+        <button type="submit" class="btn btn-blue" style="padding: 8px 15px;">Apply Filter</button>
+    </form>
+</div>
+        <form method="POST" style="margin-top: 20px;">
+            <label><strong>Select Patient:</strong></label>
+            <select name="patient_id" required>
+                {% for p in patients %}
+                <option value="{{ p.PatientID }}">{{ p.FullName }} (ID: {{ p.PatientID }})</option>
+                {% endfor %}
+            </select>
+
+            <label><strong>Select Doctor:</strong></label>
+            <select name="doctor_id" required>
+                {% for d in doctors %}
+                <option value="{{ d.DoctorID }}">{{ d.FullName }} - {{ d.Specialization }}</option>
+                {% endfor %}
+            </select>
+
+            <label><strong>Appointment Date:</strong></label>
+            <input type="date" name="date" required>
+            
+            <label><strong>Select Preferred Time Slot:</strong></label>
+            <select name="timeslot" required>
+                <option value="09:00 AM">09:00 AM</option>
+                <option value="10:00 AM">10:00 AM</option>
+                <option value="11:00 AM">11:00 AM</option>
+                <option value="12:00 PM">12:00 PM</option>
+                <option value="02:00 PM">02:00 PM</option>
+                <option value="03:00 PM">03:00 PM</option>
+                <option value="04:00 PM">04:00 PM</option>
+            </select>
+            
+            <label><strong>Enter Your Patient Password:</strong></label>
+            <input type="password" name="password" placeholder="Verify your identity" required>
+            <small style="display: block; margin-bottom: 15px; color: #3498db;">* This ensures only you can book for your ID.</small>
+
+            <button type="submit" class="btn btn-blue" style="width: 100%;">Confirm Appointment</button>
+        </form>
+        
+        <div style="text-align: center; margin-top: 20px;">
+            <a href="/" style="color: #e74c3c; text-decoration: none;">&larr; Cancel and Go Back</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Appointments - ClinicPlus</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <div style="font-size: 1.5em; font-weight: bold;">🏥 ClinicPlus Portal</div>
+        <div>
+            <a href="/">Home</a>
+            <a href="/appointments">Appointments</a>
+            <a href="/book">Book Now</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1 style="color: #2c3e50;">Upcoming Appointments</h1>
+        <p style="color: #7f8c8d;">View and manage scheduled patient visits and medical records.</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Appt No</th>
+                    <th>Patient ID</th>
+                    <th>Patient Name</th>
+                    <th>Doctor</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                    <th>Action</th>   
+                </tr>
+            </thead>
+            <tbody>
+                {% for appt in appointments %}
+                <tr>
+                    <td>{{ appt.AppointmentID }}</td>
+                    <td><strong>{{ appt.PatientID }}</strong></td>
+                    <td>{{ appt.PatientName }}</td>
+                    <td>{{ appt.DoctorName }}</td>
+                    <td>{{ appt.AppointmentDate }}</td>
+                    <td>{{ appt.TimeSlot }}</td>
+                    <td>
+                        <span class="status-badge">{{ appt.Status }}</span>
+                    </td>
+                    <td>
+                        <a href="/confirm_cancel/{{ appt.AppointmentID }}" class="btn-text-red">Cancel</a> 
+                        <span style="color: #ccc;">|</span>
+                        {% if appt.PrescriptionID %}
+                            <a href="/view_prescription/{{ appt.AppointmentID }}" class="btn-text-blue">View Rx</a>
+                        {% else %}
+                            <a href="/add_prescription/{{ appt.AppointmentID }}" class="btn-text-green">+ Add Rx</a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+        <div style="margin-top: 20px;">
+            <a href="/book" class="btn btn-blue">Book New Appointment</a>
+        </div>
+    </div>
+</body>
+</html>

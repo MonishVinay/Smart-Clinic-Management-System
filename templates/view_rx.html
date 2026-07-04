@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Medical Prescription - ClinicPlus</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        @media print {
+            nav, .btn, .no-print { display: none; }
+            .container { box-shadow: none; border: 1px solid #000; }
+        }
+        .rx-header {
+            text-align: center;
+            border-bottom: 2px solid #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+        }
+        .rx-section {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #fcfcfc;
+            border-left: 4px solid #3498db;
+        }
+    </style>
+</head>
+<body>
+    <nav class="no-print">
+        <div style="font-size: 1.5em; font-weight: bold;">🏥 ClinicPlus Portal</div>
+        <div>
+            <a href="/">Home</a>
+            <a href="/appointments">Appointments</a>
+            <a href="/book">Book Now</a>
+        </div>
+    </nav>
+
+    <div class="container" style="max-width: 700px;">
+        <div class="rx-header">
+            <h1 style="margin: 0; color: #2c3e50;">OFFICIAL MEDICAL RECORD</h1>
+            <p style="margin: 5px 0; color: #7f8c8d;">ClinicPlus Management System</p>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; margin-bottom: 30px;">
+            <div>
+                <p><strong>Patient Name:</strong><br>{{ rx.PatientName }}</p>
+                <p><strong>Date of Consultation:</strong><br>{{ rx.AppointmentDate }}</p>
+            </div>
+            <div style="text-align: right;">
+                <p><strong>Attending Doctor:</strong><br>{{ rx.DoctorName }}</p>
+                <p><strong>Record Status:</strong><br><span class="status-badge" style="background:#d4edda; color:#155724;">Verified</span></p>
+            </div>
+        </div>
+
+        <div class="rx-section">
+            <h3 style="margin-top: 0; color: #2c3e50;">📋 Diagnosis</h3>
+            <p>{{ rx.Diagnosis }}</p>
+        </div>
+
+        <div class="rx-section" style="border-left-color: #27ae60;">
+            <h3 style="margin-top: 0; color: #2c3e50;">💊 Prescribed Medications</h3>
+            <p style="font-family: monospace; font-size: 1.1em;">{{ rx.Medications }}</p>
+        </div>
+
+        <div class="rx-section" style="border-left-color: #f39c12;">
+            <h3 style="margin-top: 0; color: #2c3e50;">📝 Clinical Notes</h3>
+            <p>{{ rx.Notes }}</p>
+        </div>
+
+        <div class="no-print" style="margin-top: 30px; text-align: center; border-top: 1px solid #eee; padding-top: 20px;">
+            <button onclick="window.print()" class="btn btn-blue">🖨️ Print Prescription</button>
+            <a href="/appointments" class="btn btn-blue" style="background: #7f8c8d; margin-left: 10px;">Back to List</a>
+        </div>
+    </div>
+</body>
+</html>
